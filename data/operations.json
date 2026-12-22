@@ -1,0 +1,368 @@
+[
+  {
+    "id": "SVC-101",
+    "source": "registry",
+    "service": "auth",
+    "timestamp": "2026-06-20T00:00:00.000Z",
+    "text": "Authentication Service is owned by Identity.",
+    "metadata": {
+      "name": "Authentication Service",
+      "owner": "Identity",
+      "aliases": "\\bauth\\b|login|sign[- ]?in|authentication|session|oauth"
+    }
+  },
+  {
+    "id": "DEP-201",
+    "source": "dependency",
+    "service": "auth",
+    "timestamp": "2026-06-20T06:00:00.000Z",
+    "text": "Calls user-db.",
+    "metadata": {
+      "requires": [
+        "user-db"
+      ]
+    }
+  },
+  {
+    "id": "HLT-301",
+    "source": "health",
+    "service": "auth",
+    "timestamp": "2026-06-20T11:58:00.000Z",
+    "text": "Sign-in p95 is 820 ms. The identity pool has 12 idle connections.",
+    "metadata": {
+      "state": "degraded"
+    }
+  },
+  {
+    "id": "RB-401",
+    "source": "runbook",
+    "service": "auth",
+    "timestamp": "2026-06-19T12:40:00.000Z",
+    "text": "Compare session issuance across tenants and review access logs.",
+    "metadata": {}
+  },
+  {
+    "id": "SVC-102",
+    "source": "registry",
+    "service": "payments",
+    "timestamp": "2026-06-20T00:00:00.000Z",
+    "text": "Payment Service is owned by Payments.",
+    "metadata": {
+      "name": "Payment Service",
+      "owner": "Payments",
+      "aliases": "payments?|charge|billing|card"
+    }
+  },
+  {
+    "id": "DEP-202",
+    "source": "dependency",
+    "service": "payments",
+    "timestamp": "2026-06-20T06:00:00.000Z",
+    "text": "Calls gateway.",
+    "metadata": {
+      "requires": [
+        "gateway"
+      ]
+    }
+  },
+  {
+    "id": "HLT-302",
+    "source": "health",
+    "service": "payments",
+    "timestamp": "2026-06-20T11:58:00.000Z",
+    "text": "Card authorization p95 is 480 ms with 0.8% errors.",
+    "metadata": {
+      "state": "healthy"
+    }
+  },
+  {
+    "id": "RB-402",
+    "source": "runbook",
+    "service": "payments",
+    "timestamp": "2026-06-19T12:40:00.000Z",
+    "text": "Check provider status and reconcile authorization IDs before retrying.",
+    "metadata": {}
+  },
+  {
+    "id": "SVC-103",
+    "source": "registry",
+    "service": "gateway",
+    "timestamp": "2026-06-20T00:00:00.000Z",
+    "text": "API Gateway is owned by Platform.",
+    "metadata": {
+      "name": "API Gateway",
+      "owner": "Platform",
+      "aliases": "gateway|edge|api"
+    }
+  },
+  {
+    "id": "DEP-203",
+    "source": "dependency",
+    "service": "gateway",
+    "timestamp": "2026-06-20T06:00:00.000Z",
+    "text": "Calls auth.",
+    "metadata": {
+      "requires": [
+        "auth"
+      ]
+    }
+  },
+  {
+    "id": "HLT-303",
+    "source": "health",
+    "service": "gateway",
+    "timestamp": "2026-06-20T11:58:00.000Z",
+    "text": "Global probes returned HTTP 200 in the last minute.",
+    "metadata": {
+      "state": "healthy"
+    }
+  },
+  {
+    "id": "RB-403",
+    "source": "runbook",
+    "service": "gateway",
+    "timestamp": "2026-06-19T12:40:00.000Z",
+    "text": "Compare regional probes against edge logs and upstream timings.",
+    "metadata": {}
+  },
+  {
+    "id": "SVC-104",
+    "source": "registry",
+    "service": "user-db",
+    "timestamp": "2026-06-20T00:00:00.000Z",
+    "text": "User Database is owned by Data Platform.",
+    "metadata": {
+      "name": "User Database",
+      "owner": "Data Platform",
+      "aliases": "database|user-db|postgres|replica|\\bdb\\b"
+    }
+  },
+  {
+    "id": "DEP-204",
+    "source": "dependency",
+    "service": "user-db",
+    "timestamp": "2026-06-20T06:00:00.000Z",
+    "text": "Primary store with a read replica.",
+    "metadata": {
+      "requires": []
+    }
+  },
+  {
+    "id": "HLT-304",
+    "source": "health",
+    "service": "user-db",
+    "timestamp": "2026-06-20T11:58:00.000Z",
+    "text": "Read replica is 42 seconds behind the primary.",
+    "metadata": {
+      "state": "degraded"
+    }
+  },
+  {
+    "id": "RB-404",
+    "source": "runbook",
+    "service": "user-db",
+    "timestamp": "2026-06-19T12:40:00.000Z",
+    "text": "Preserve a snapshot and compare replica checksums with the primary.",
+    "metadata": {}
+  },
+  {
+    "id": "SVC-105",
+    "source": "registry",
+    "service": "notifications",
+    "timestamp": "2026-06-20T00:00:00.000Z",
+    "text": "Notification Service is owned by Messaging.",
+    "metadata": {
+      "name": "Notification Service",
+      "owner": "Messaging",
+      "aliases": "notification|email|sms|delivery"
+    }
+  },
+  {
+    "id": "DEP-205",
+    "source": "dependency",
+    "service": "notifications",
+    "timestamp": "2026-06-20T06:00:00.000Z",
+    "text": "Calls gateway.",
+    "metadata": {
+      "requires": [
+        "gateway"
+      ]
+    }
+  },
+  {
+    "id": "HLT-305",
+    "source": "health",
+    "service": "notifications",
+    "timestamp": "2026-06-20T11:58:00.000Z",
+    "text": "Queue depth is 42 messages. Workers are draining the backlog.",
+    "metadata": {
+      "state": "healthy"
+    }
+  },
+  {
+    "id": "RB-405",
+    "source": "runbook",
+    "service": "notifications",
+    "timestamp": "2026-06-19T12:40:00.000Z",
+    "text": "Sample delivery receipts and check worker saturation.",
+    "metadata": {}
+  },
+  {
+    "id": "SVC-106",
+    "source": "registry",
+    "service": "checkout",
+    "timestamp": "2026-06-20T00:00:00.000Z",
+    "text": "Checkout Service is owned by Commerce.",
+    "metadata": {
+      "name": "Checkout Service",
+      "owner": "Commerce",
+      "aliases": "checkout|order|cart"
+    }
+  },
+  {
+    "id": "DEP-206",
+    "source": "dependency",
+    "service": "checkout",
+    "timestamp": "2026-06-20T06:00:00.000Z",
+    "text": "Calls payments,auth.",
+    "metadata": {
+      "requires": [
+        "payments",
+        "auth"
+      ]
+    }
+  },
+  {
+    "id": "HLT-306",
+    "source": "health",
+    "service": "checkout",
+    "timestamp": "2026-06-20T11:58:00.000Z",
+    "text": "Checkout HTTP 500 rate reached 8.2% over five minutes.",
+    "metadata": {
+      "state": "degraded"
+    }
+  },
+  {
+    "id": "RB-406",
+    "source": "runbook",
+    "service": "checkout",
+    "timestamp": "2026-06-19T12:40:00.000Z",
+    "text": "Compare canary and stable error rates before considering a rollback.",
+    "metadata": {}
+  },
+  {
+    "id": "REL-782",
+    "source": "deployment",
+    "service": "checkout",
+    "timestamp": "2026-06-20T11:48:00.000Z",
+    "text": "Checkout v3.18.0 enabled the new tax adapter on the canary at 11:48 UTC.",
+    "metadata": {
+      "version": "3.18.0",
+      "previous": "3.17.4"
+    }
+  },
+  {
+    "id": "REL-768",
+    "source": "deployment",
+    "service": "auth",
+    "timestamp": "2026-06-20T10:46:00.000Z",
+    "text": "Session cache v2.6 rolled out to the west region.",
+    "metadata": {
+      "version": "2.6",
+      "previous": "2.5"
+    }
+  },
+  {
+    "id": "ALT-502",
+    "source": "alert",
+    "service": "checkout",
+    "timestamp": "2026-06-20T11:53:00.000Z",
+    "text": "Canary order submissions started returning 500s at 11:53 UTC.",
+    "metadata": {}
+  },
+  {
+    "id": "MET-601",
+    "source": "metric",
+    "service": "payments",
+    "timestamp": "2026-06-20T11:59:00.000Z",
+    "text": "Provider timeout count peaked at 14 in the last five minutes.",
+    "metadata": {}
+  },
+  {
+    "id": "MET-602",
+    "source": "metric",
+    "service": "auth",
+    "timestamp": "2026-06-20T11:56:00.000Z",
+    "text": "Session creation latency doubled in the west region.",
+    "metadata": {}
+  },
+  {
+    "id": "ALT-503",
+    "source": "alert",
+    "service": "gateway",
+    "timestamp": "2026-06-20T11:58:00.000Z",
+    "text": "Regional probe reports 503 responses in Dublin.",
+    "metadata": {
+      "state": "degraded",
+      "trigger": "conflict|contradict|dublin|mixed|503|probe"
+    }
+  },
+  {
+    "id": "TKT-813",
+    "source": "ticket",
+    "service": "notifications",
+    "timestamp": "2026-06-20T11:12:00.000Z",
+    "text": "Intermittent email delivery delay on the EU queue.",
+    "metadata": {
+      "trigger": "(?=.*\\b(?:emails?|delivery|queue)\\b)(?=.*\\b(?:delays?|delayed|late|backlog)\\b)",
+      "status": "open"
+    }
+  },
+  {
+    "id": "TKT-821",
+    "source": "ticket",
+    "service": "payments",
+    "timestamp": "2026-06-20T11:39:00.000Z",
+    "text": "Repeated card authorization timeout alert from provider B.",
+    "metadata": {
+      "trigger": "(?=.*\\b(?:cards?|authori[sz]ation|provider b)\\b)(?=.*\\b(?:timeouts?|timed out|timing out)\\b)",
+      "status": "open"
+    }
+  },
+  {
+    "id": "HIS-071",
+    "source": "history",
+    "service": "user-db",
+    "timestamp": "2026-04-24T13:20:00.000Z",
+    "text": "Replica lag followed a long running export in the April incident.",
+    "metadata": {}
+  },
+  {
+    "id": "HIS-089",
+    "source": "history",
+    "service": "checkout",
+    "timestamp": "2026-06-12T04:00:00.000Z",
+    "text": "A previous order submission spike was traced to tax adapter retries.",
+    "metadata": {}
+  },
+  {
+    "id": "ALT-508",
+    "source": "alert",
+    "service": "auth",
+    "timestamp": "2026-06-20T11:55:00.000Z",
+    "text": "Possible unauthorized access to customer profiles flagged by the tenant boundary check.",
+    "metadata": {
+      "trigger": "tenant boundary|profile export"
+    }
+  },
+  {
+    "id": "MET-610",
+    "source": "metric",
+    "service": "user-db",
+    "timestamp": "2026-06-20T11:33:00.000Z",
+    "text": "Three row checksums differed during the overnight integrity scan. Possible corruption.",
+    "metadata": {
+      "trigger": "checksum|integrity scan"
+    }
+  }
+]

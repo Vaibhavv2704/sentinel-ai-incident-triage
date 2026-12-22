@@ -1,0 +1,23 @@
+# Engineering decisions
+
+| Choice | Alternative considered | Consequence |
+| --- | --- | --- |
+| One synchronous FastAPI workflow | A queue and multiple workers | Easy to trace and test. Provider latency occupies a worker thread. The model call happens outside the SQLite write lock. |
+| Six-service JSON snapshot | Embeddings and vector search | Ranking is reproducible. Alias coverage and hand-authored triggers limit recall. The time anchor is the newest record. |
+| Typed provider output | Free-text tool parsing | The provider can name one enumerated suggestion. It cannot submit executable parameters. The three denied names exist only to exercise refusal. Unknown names fail schema validation. |
+| Independent policy over all inputs | Prompt-only safety instructions | A hostile P3 recommendation cannot lower a protected floor. Uncertainty can prevent a service change. False positives cost attention. |
+| Immutable snapshot and fresh authorization | Trusting a button or a cached allow decision | Decisions are recomputed against persisted evidence. A changed decision blocks approval. Evidence itself is static and approvals have no expiry. |
+| One transaction per workflow change | External tool callbacks | A unique execution reservation and decision commit together. A failed simulation remains failed. External I/O would require an outbox, downstream idempotency and reconciliation. |
+| SQLite JSON aggregates plus separate event, approval and execution tables | Normalized multi-tenant database | Straightforward inspection, serialized writers and full-history reads. Suitable for the assessment dataset. |
+| One origin for the built UI and API | Separate production frontend hosting | One run command. Vite proxies API requests during development. The API only allows the two local Vite origins for CORS. |
+
+## Boundaries worth explaining
+
+- A random proposal nonce, incident context and immutable action fields enter a canonical SHA-256 digest. This public binding identifies the review. A separate local reviewer key is required for decisions. It is shared, so the displayed operator name remains a simulation. The app restricts browser origins and must remain on loopback.
+- Actions go from Proposed to Executed or Failed for safe tools, Pending approval for gated tools, or Blocked for denied tools. Only a pending action accepts a decision. Rejection is terminal. Approval is audited before execution. The unique execution key is scoped to that action. Submission retries reuse the stored result. A separate client key intentionally creates a new event. The single-process lock coalesces matching requests. Concurrent processes could repeat a model call, but SQLite checks for a committed submission again inside the write transaction before any tool runs.
+- Failure handling distinguishes provider errors, reference errors and execution failures. Invalid reports never create incidents. A transaction failure rolls back its audit writes too. SQLite cannot be the only failure monitor in production.
+- Static ticket triggers require related terms together. DUP-01 requires a cited open ticket for the primary service and a duplicate classification. It requests comparison details, blocks changes and leaves the incidents separate. Security, data integrity and outage routing take precedence. This trades some duplicate recall for fewer false links.
+- A valid ID proves membership. It does not prove a claim follows from a document. Measurement checks cover a small set of tokens. Neither regex redaction nor prompt-injection detection is comprehensive. Keep all input synthetic. Evidence text and model prose are rendered as text.
+- The output filter also rejects selected direct change commands and unsupported causal language. Regressions require a primary-service observation. These limited checks can miss paraphrases or reject a defensible answer.
+- The evaluation pack uses an isolated database per case. Injected provider faults and intentionally unsafe proposals are offline-only. The live command sends the normal, tamper and replay cases to the configured model and writes a different report. Exact category and severity expectations are deliberately strict and can reject defensible alternatives.
+- Before production, add identity and service permissions, rate limits, structured secret detection, source authentication, approval expiry, reviewed escalation rules, independent failure telemetry and integrity-protected audit storage. Measure false negatives on new language and incidents from multiple regions. Evaluate live prompts on held-out cases before expanding authority.
